@@ -45,7 +45,25 @@ window.ANNIVERSARY_CONFIG = {
         src: "music/vd6s.net 玖壹壹-愛的總舖師_320k.mp3",
         title: "愛的總舖師",
       },
+      chapter3: {
+        src: "music/溫室雜草 Easy Weeds【那天我們看著星夜】demo_320k.mp3",
+        title: "那天我們看著星夜",
+      },
     },
+    // 完整 11 首專屬歌單（點右上角 ⏭ 可手動切換）
+    playlist: [
+      { src: "music/日常的鏡頭.mp3", title: "日常的鏡頭" },
+      { src: "music/vd6s.net 王若琳 Joanna Wang - 有你的快樂_320k.mp3", title: "有你的快樂" },
+      { src: "music/日本房間.mp3", title: "日本房間" },
+      { src: "music/Piccolo Amore.mp3", title: "Piccolo Amore" },
+      { src: "music/vd6s.net 玖壹壹-愛的總舖師_320k.mp3", title: "愛的總舖師" },
+      { src: "music/溫室雜草 Easy Weeds【那天我們看著星夜】demo_320k.mp3", title: "那天我們看著星夜" },
+      { src: "music/vd6s.net 我愛你不用懷疑_320k.mp3", title: "我愛你不用懷疑" },
+      { src: "music/Hotbox_320k.mp3", title: "Hotbox" },
+      { src: "music/Short Stay_320k.mp3", title: "Short Stay" },
+      { src: "music/Simple Plan - Perfect (Official Video) [HD]_320k.mp3", title: "Perfect" },
+      { src: "music/vd6s.net Panic! At The Disco_ I Write Sins Not Tragedies [OFFICIAL VIDEO]_320k.mp3", title: "I Write Sins Not Tragedies" },
+    ],
   },
 
   // 【3】兩年共同數據（電影場記風格）

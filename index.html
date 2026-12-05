@@ -57,12 +57,15 @@
       <a href="#surprise">彩蛋</a>
       <a href="#chapter3">第三年</a>
     </nav>
-    <button class="music-btn hidden" id="musicToggle" type="button" aria-label="切換背景音樂">
-      <span class="music-bars" aria-hidden="true">
-        <i></i><i></i><i></i>
-      </span>
-      <span class="music-label" id="musicLabel">BGM</span>
-    </button>
+    <div class="music-controls">
+      <button class="music-btn hidden" id="musicToggle" type="button" aria-label="切換背景音樂">
+        <span class="music-bars" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span class="music-label" id="musicLabel">BGM</span>
+      </button>
+      <button class="music-next-btn hidden" id="musicNextBtn" type="button" aria-label="下一首歌" title="切換下一首">⏭</button>
+    </div>
   </header>
 
   <audio id="bgmAudio" loop preload="none"></audio>

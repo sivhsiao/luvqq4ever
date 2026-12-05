@@ -312,6 +312,18 @@
     musicLabel.textContent = initialTrack.title;
     musicBtn.classList.remove("hidden");
 
+    const playlist = (cfg.music && cfg.music.playlist) || [];
+    const musicNextBtn = $("musicNextBtn");
+    if (musicNextBtn && playlist.length > 1) {
+      musicNextBtn.classList.remove("hidden");
+      musicNextBtn.addEventListener("click", () => {
+        const curIdx = playlist.findIndex((t) => t.src === currentTrackSrc);
+        const nextTrack = playlist[(curIdx + 1) % playlist.length];
+        pendingSectionTrack = nextTrack;
+        switchLocalTrack(nextTrack, true);
+      });
+    }
+
     musicBtn.addEventListener("click", () => {
       if (isPlaying) {
         isPlaying = false;
