@@ -202,6 +202,7 @@
   const ytCloseBtn = $("ytCloseBtn");
 
   let isPlaying = false;
+  let userManuallyPaused = false;
   let currentTrackSrc = "";
   let currentTrackTitle = (cfg.music && cfg.music.title) || "BGM";
   let fadeTimer = null;
@@ -326,6 +327,7 @@
 
     musicBtn.addEventListener("click", () => {
       if (isPlaying) {
+        userManuallyPaused = true;
         isPlaying = false;
         musicBtn.classList.remove("playing");
         fadeVolume(0, 260, () => {
@@ -333,10 +335,46 @@
           audio.volume = 1;
         });
       } else {
+        userManuallyPaused = false;
         const target = pendingSectionTrack || { src: currentTrackSrc, title: currentTrackTitle };
         switchLocalTrack(target, true);
       }
     });
+
+    // Attempt immediate autoplay on load; if browser blocks it, unlock on the very first touch/click anywhere
+    const tryAutoplayNow = () => {
+      if (isPlaying || userManuallyPaused) return;
+      const target = pendingSectionTrack || initialTrack;
+      currentTrackSrc = target.src;
+      currentTrackTitle = target.title;
+      musicLabel.textContent = target.title;
+      if (audio.src.indexOf(encodeURI(target.src)) === -1 && audio.getAttribute("src") !== target.src) {
+        audio.src = target.src;
+      }
+      audio.volume = 0;
+      audio
+        .play()
+        .then(() => {
+          isPlaying = true;
+          musicBtn.classList.add("playing");
+          fadeVolume(1, 500);
+          removeUnlockListeners();
+        })
+        .catch(() => {
+          // Browser requires first user gesture; global listeners will trigger immediately on first touch/click
+        });
+    };
+
+    const unlockEvents = ["pointerdown", "touchstart", "click", "keydown"];
+    const removeUnlockListeners = () => {
+      unlockEvents.forEach((evt) => document.removeEventListener(evt, tryAutoplayNow, true));
+    };
+    unlockEvents.forEach((evt) =>
+      document.addEventListener(evt, tryAutoplayNow, { capture: true, passive: true })
+    );
+
+    tryAutoplayNow();
+    window.addEventListener("load", tryAutoplayNow);
 
     // Observe sections to auto-switch soundtrack smoothly as user scrolls
     if (sectionTracks && "IntersectionObserver" in window) {
