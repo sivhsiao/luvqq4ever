@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAPTER II · 我們的兩周年放映廳</title>
+
+  <!-- Google Fonts: Cinematic Serif, Editorial TC, Monospace Film Code, Handwritten -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=JetBrains+Mono:wght@300;400;500&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 35mm Classic Cinema Countdown Intro Curtain -->
+  <div class="cinema-intro" id="cinemaIntro" role="button" tabindex="0" aria-label="跳過電影倒數開場">
+    <div class="countdown-ring">
+      <div class="countdown-crosshair"></div>
+      <div class="countdown-sweep"></div>
+      <span class="countdown-num mono" id="countdownNum">3</span>
+    </div>
+    <p class="countdown-sub mono">PRESENTING · CHAPTER II</p>
+  </div>
+
+  <!-- Top Cinema Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient Floating Gold Dust, Bokeh & Click Sparkles -->
+  <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Interactive Fun Dock (Fireworks & Love Note Bubbles) -->
+  <div class="fun-dock" aria-label="互動特效按鈕">
+    <button class="fun-pill" id="fireworksBtn" type="button" title="放煙火">🎆 放煙火</button>
+    <button class="fun-pill" id="loveBubbleBtn" type="button" title="飄一句情話">💌 情話泡泡</button>
+  </div>
+  <div class="bubble-stage" id="bubbleStage" aria-hidden="true"></div>
+
+  <!-- Subtle 35mm Film Grain & Vignette Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="film-vignette" aria-hidden="true"></div>
+
+  <!-- Floating Navigation & Music Control -->
+  <header class="top-bar" id="topBar">
+    <a href="#hero" class="brand-mark">
+      <span class="rec-dot" aria-hidden="true"></span>
+      <span id="navFilmStock">35MM · CH.II</span>
+    </a>
+    <nav class="top-nav" aria-label="章節導覽">
+      <a href="#counter">時光</a>
+      <a href="#reel">底片</a>
+      <a href="#timeline">回憶</a>
+      <a href="#letter">情書</a>
+      <a href="#surprise">彩蛋</a>
+      <a href="#chapter3">第三年</a>
+    </nav>
+    <button class="music-btn hidden" id="musicToggle" type="button" aria-label="切換背景音樂">
+      <span class="music-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span class="music-label" id="musicLabel">BGM</span>
+    </button>
+  </header>
+
+  <audio id="bgmAudio" loop preload="none"></audio>
+
+  <!-- Floating Mini YouTube Music Player (when using YouTube BGM) -->
+  <aside class="yt-mini-player hidden" id="ytMiniPlayer" aria-label="背景音樂播放器">
+    <div class="yt-mini-header">
+      <span class="mono yt-mini-title" id="ytMiniTitle">♪ 日常的鏡頭 · 椅子樂團</span>
+      <div class="yt-mini-controls">
+        <a class="yt-mini-link mono" id="ytExternalLink" href="#" target="_blank" rel="noopener noreferrer" title="在 YouTube 開啟">↗</a>
+        <button class="yt-mini-btn" id="ytMinimizeBtn" type="button" aria-label="收合播放器">–</button>
+        <button class="yt-mini-btn" id="ytCloseBtn" type="button" aria-label="關閉音樂">&times;</button>
+      </div>
+    </div>
+    <div class="yt-mini-body" id="ytMiniBody"></div>
+  </aside>
+
+  <!-- ==================== 1. HERO / CINEMA TITLE CARD ==================== -->
+  <section class="hero" id="hero">
+    <div class="hero-backdrop" aria-hidden="true">
+      <div class="projector-beam"></div>
+      <div class="shooting-stars">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="letterbox-top"></div>
+      <div class="letterbox-bottom"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="eyebrow mono" id="heroChapterTag">CHAPTER II · TWO YEARS EDITION</p>
+
+      <div class="couple-monogram">
+        <span id="heroPartnerA">你的名字</span>
+        <span class="ampersand">&amp;</span>
+        <span id="heroPartnerB">她的名字</span>
+      </div>
+
+      <h1 class="hero-title" id="heroHeadline">謝謝妳，讓這兩年的每一幀都值得珍藏</h1>
+      <p class="hero-subtitle" id="heroSubtitle"></p>
+
+      <div class="hero-meta mono" id="heroDateRange">2024.12.04 — 2026.12.04</div>
+
+      <button class="cta-btn" id="enterStoryBtn" type="button">
+        <span class="play-icon" aria-hidden="true">▶</span>
+        <span id="enterBtnText">開始放映 OUR STORY</span>
+      </button>
+    </div>
+
+    <div class="scroll-cue mono" aria-hidden="true">
+      <span>SCROLL TO REWIND</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. LIVE COUNTER & STATS ==================== -->
+  <section class="section counter-section" id="counter">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow mono">RUNNING TIME · 放映時長</p>
+        <h2 class="section-title">我們已經一起走過</h2>
+      </div>
+
+      <div class="counter-grid reveal" aria-live="polite">
+        <div class="counter-box">
+          <span class="counter-num mono" id="countDays">730</span>
+          <span class="counter-unit">DAYS / 天</span>
+        </div>
+        <div class="counter-sep mono">:</div>
+        <div class="counter-box">
+          <span class="counter-num mono" id="countHours">00</span>
+          <span class="counter-unit">HOURS / 時</span>
+        </div>
+        <div class="counter-sep mono">:</div>
+        <div class="counter-box">
+          <span class="counter-num mono" id="countMinutes">00</span>
+          <span class="counter-unit">MINS / 分</span>
+        </div>
+        <div class="counter-sep mono">:</div>
+        <div class="counter-box">
+          <span class="counter-num mono" id="countSeconds">00</span>
+          <span class="counter-unit">SECS / 秒</span>
+        </div>
+      </div>
+
+      <div class="stats-grid reveal" id="statsGrid">
+        <!-- Populated from config.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 35MM FILMSTRIP REEL ==================== -->
+  <section class="section reel-section" id="reel">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow mono">35MM CONTACT SHEET · 底片膠捲</p>
+        <h2 class="section-title">兩年的光影碎片</h2>
+        <p class="section-desc">左右滑動瀏覽底片，點擊任一格可放大細看</p>
+      </div>
+    </div>
+
+    <div class="filmstrip-shell reveal">
+      <div class="sprocket-row" aria-hidden="true"></div>
+      <div class="filmstrip-track" id="filmstripTrack" tabindex="0" aria-label="35mm 底片相簿">
+        <!-- Populated from config.js -->
+      </div>
+      <div class="sprocket-row" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. POLAROID TIMELINE ==================== -->
+  <section class="section timeline-section" id="timeline">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow mono">STORYBOARD · 重要場次</p>
+        <h2 class="section-title">兩周年回憶時間軸</h2>
+        <p class="section-desc">每一張拍立得，都是我們捨不得快轉的瞬間</p>
+      </div>
+
+      <div class="timeline-wrapper" id="timelineContainer">
+        <div class="timeline-spine" aria-hidden="true"></div>
+        <!-- Populated from config.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. WAX-SEALED LOVE LETTER ==================== -->
+  <section class="section letter-section" id="letter">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow mono" id="letterEyebrow">PRIVATE SCREENING · 給妳的一封信</p>
+        <h2 class="section-title" id="letterSectionTitle">拆封我們的兩周年情書</h2>
+      </div>
+
+      <div class="envelope-stage reveal" id="envelopeStage">
+        <!-- Closed Wax-Sealed Envelope -->
+        <div class="envelope-card" id="envelopeCard" role="button" tabindex="0" aria-label="拆開兩周年情書">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <div class="envelope-border">
+              <p class="envelope-to mono">FOR MY FAVORITE PERSON</p>
+              <div class="wax-seal" id="waxSeal">
+                <span class="wax-roman">II</span>
+              </div>
+              <p class="envelope-hint" id="envelopeHint">點擊火漆印章拆開信封</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Opened Letter Paper -->
+        <article class="letter-paper" id="letterPaper" aria-hidden="true">
+          <div class="letter-inner">
+            <div class="letter-header-ornament mono">CHAPTER II · PRIVATE LETTER</div>
+            <p class="letter-salutation" id="letterSalutation"></p>
+            <div class="letter-body" id="letterBody"></div>
+            <div class="letter-signoff">
+              <p id="letterClosing"></p>
+              <p class="letter-signature" id="letterSignature"></p>
+            </div>
+            <p class="letter-ps" id="letterPs"></p>
+            <button class="refold-btn mono" id="refoldBtn" type="button">收起信紙</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. POST-CREDITS SURPRISE PLAYGROUND ==================== -->
+  <section class="section surprise-section" id="surprise">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow mono" id="surpriseEyebrow">POST-CREDITS SCENE · 片尾豪華彩蛋</p>
+        <h2 class="section-title" id="surpriseTitle">解鎖妳的兩周年專屬彩蛋</h2>
+        <p class="section-desc" id="surpriseSubtitle"></p>
+      </div>
+
+      <!-- Stage 0: Quiz Gate -->
+      <div class="quiz-card reveal" id="quizGate">
+        <div class="quiz-header">
+          <span class="mono quiz-progress" id="quizProgress">QUESTION 1 / 3</span>
+          <button class="text-link-btn mono" id="skipQuizBtn" type="button">直接領取金幣 ▸</button>
+        </div>
+        <h3 class="quiz-title" id="quizTitle"></h3>
+        <p class="quiz-question" id="quizQuestion"></p>
+        <div class="quiz-options" id="quizOptions"></div>
+        <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+      </div>
+
+      <!-- Unlocked Playground -->
+      <div class="playground-shell hidden" id="surprisePlayground">
+        <div class="playground-toolbar">
+          <div class="surprise-tabs" role="tablist" aria-label="彩蛋模式切換">
+            <button class="surprise-tab is-active" type="button" role="tab" data-tab="bingo" aria-selected="true">
+              🎰 必中賓果大獎
+            </button>
+            <button class="surprise-tab" type="button" role="tab" data-tab="coupons" aria-selected="false">
+              🎟️ 盲盒兌換券
+            </button>
+            <button class="surprise-tab" type="button" role="tab" data-tab="darkroom" aria-selected="false">
+              🎞️ 暗房顯影底片
+            </button>
+          </div>
+          <button class="sound-toggle-btn mono" id="sfxToggleBtn" type="button" aria-pressed="true">
+            🔊 刮卡音效：開
+          </button>
+        </div>
+
+        <!-- TAB 1: 3x3 BINGO JACKPOT -->
+        <div class="tab-panel is-active" id="panel-bingo" role="tabpanel">
+          <p class="panel-hint" id="bingoRuleText"></p>
+          <div class="bingo-grid" id="bingoGrid"></div>
+          <div class="ticket-actions">
+            <button class="ghost-btn mono" id="revealAllBingoBtn" type="button">一鍵全刮開</button>
+            <button class="ghost-btn mono" id="resetBingoBtn" type="button">重新蓋上金箔</button>
+          </div>
+
+          <!-- Revealed VIP Jackpot Ticket -->
+          <div class="jackpot-banner hidden" id="jackpotBanner">
+            <div class="vip-ticket">
+              <div class="ticket-reveal-layer">
+                <div class="ticket-top mono">
+                  <span id="ticketTag">VIP JACKPOT · 2ND ANNIVERSARY</span>
+                  <span>BINGO ✦ 100%</span>
+                </div>
+                <h3 class="ticket-headline" id="ticketHeadline"></h3>
+                <div class="ticket-details" id="ticketDetails"></div>
+                <p class="ticket-note" id="ticketNote"></p>
+                <div class="ticket-download-row">
+                  <button class="cta-btn small-cta" id="downloadJackpotBtn" type="button">
+                    ⬇ 下載專屬 VIP 票根圖片
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: BLIND-BOX COUPONS -->
+        <div class="tab-panel" id="panel-coupons" role="tabpanel">
+          <p class="panel-hint">刮開下方 4 張金箔盲盒，每一張都是只給妳的專屬特權，刮開後可直接存圖兌換！</p>
+          <div class="coupons-grid" id="couponsGrid"></div>
+        </div>
+
+        <!-- TAB 3: DARKROOM PHOTO DEVELOPER -->
+        <div class="tab-panel" id="panel-darkroom" role="tabpanel">
+          <div class="darkroom-tray">
+            <div class="darkroom-header mono">
+              <span id="darkroomEyebrow">DARKROOM DEVELOPER · 35MM</span>
+              <span class="darkroom-led">● SAFE LIGHT</span>
+            </div>
+            <p class="panel-hint" id="darkroomHint"></p>
+            <div class="darkroom-frame" id="darkroomFrame">
+              <div class="darkroom-photo-wrap" id="darkroomPhotoWrap"></div>
+              <canvas class="scratch-canvas darkroom-canvas" id="darkroomCanvas" aria-label="暗房顯影刮層"></canvas>
+            </div>
+            <p class="darkroom-caption hidden" id="darkroomCaption"></p>
+            <div class="ticket-actions">
+              <button class="ghost-btn mono" id="developAllBtn" type="button">直接完成顯影</button>
+              <button class="ghost-btn mono hidden" id="resetDarkroomBtn" type="button">重新沖洗一次</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Screen Fireworks & Gold Hearts Celebration Canvas -->
+  <canvas class="celebration-canvas" id="celebrationCanvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== 7. CHAPTER III: TIME CAPSULE, WISHLIST & SIGNATURE ==================== -->
+  <section class="section chapter3-section" id="chapter3">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow mono" id="ch3Eyebrow">CHAPTER III · 寫給我們的第三年</p>
+        <h2 class="section-title" id="ch3Title">留下只屬於今天的痕跡</h2>
+        <p class="section-desc" id="ch3Subtitle"></p>
+      </div>
+
+      <div class="ch3-grid">
+        <!-- (1) Time Capsule for Year 3 -->
+        <div class="ch3-card reveal">
+          <div class="ch3-card-top mono">
+            <span>⏳ TIME CAPSULE</span>
+            <span>OPEN ON 2027.12.06</span>
+          </div>
+          <h3 class="ch3-card-title">寫給「三周年」的時光膠囊</h3>
+          <p class="ch3-card-desc">寫下想對一年後我們說的話，封存成專屬黑金封緘卡存進手機，明年今天一起打開！</p>
+          <textarea
+            class="capsule-input"
+            id="capsuleInput"
+            rows="4"
+            placeholder="寫給 2027 年 12 月 6 日的我們..."
+          ></textarea>
+          <div class="ch3-actions">
+            <button class="cta-btn small-cta" id="sealCapsuleBtn" type="button">✦ 封存並下載時光膠囊卡</button>
+          </div>
+          <p class="ch3-status mono" id="capsuleStatus" aria-live="polite"></p>
+        </div>
+
+        <!-- (2) Year-3 Interactive Wishlist -->
+        <div class="ch3-card reveal">
+          <div class="ch3-card-top mono">
+            <span>✅ BUCKET LIST</span>
+            <span id="wishCountLabel">0 / 6</span>
+          </div>
+          <h3 class="ch3-card-title">第三年一起解鎖的願望清單</h3>
+          <p class="ch3-card-desc">勾選最期待的項目，也可以自己新增想一起去的地方或想做的事！</p>
+          <ul class="wish-list" id="wishList"></ul>
+          <form class="wish-form" id="wishForm">
+            <input
+              class="wish-input"
+              id="wishInput"
+              type="text"
+              placeholder="新增一個妳的第三年願望..."
+              maxlength="60"
+            />
+            <button class="ghost-btn mono" type="submit">＋ 加入</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- (3) Premiere Signature Certificate -->
+      <div class="ch3-card signature-card reveal">
+        <div class="ch3-card-top mono">
+          <span>✍️ PREMIERE GUESTBOOK · 兩周年觀影紀念</span>
+          <span>2026.12.06</span>
+        </div>
+        <h3 class="ch3-card-title">簽下妳的兩周年專屬觀影證書</h3>
+        <p class="ch3-card-desc">用手指或滑鼠在下方黑金簽名板上簽名、畫小愛心或塗鴉，完成後一鍵存成紀念證書！</p>
+
+        <div class="sig-toolbar">
+          <div class="ink-palette" role="group" aria-label="筆刷顏色">
+            <button class="ink-dot is-active" type="button" data-color="#ecd08b" style="background:#ecd08b" title="香檳金"></button>
+            <button class="ink-dot" type="button" data-color="#f5efe4" style="background:#f5efe4" title="暖白"></button>
+            <button class="ink-dot" type="button" data-color="#e88b94" style="background:#e88b94" title="玫瑰粉"></button>
+          </div>
+          <button class="ghost-btn mono" id="clearSigBtn" type="button">清除重寫</button>
+        </div>
+
+        <div class="sig-pad-wrap">
+          <canvas class="sig-canvas" id="sigCanvas" aria-label="兩周年親筆簽名板"></canvas>
+          <span class="sig-watermark mono" id="sigWatermark">SIGN HERE · 簽下妳的名字或畫顆愛心</span>
+        </div>
+
+        <div class="ch3-actions">
+          <button class="cta-btn small-cta" id="downloadSigBtn" type="button">⬇ 下載兩周年觀影紀念證書</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-divider" aria-hidden="true">✦</div>
+      <p class="footer-quote" id="footerQuote"></p>
+      <p class="footer-credit mono" id="footerCredit"></p>
+    </div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="關閉預覽">&times;</button>
+    <div class="lightbox-content">
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <div class="lightbox-caption">
+        <p class="lightbox-meta mono" id="lightboxMeta"></p>
+        <h3 class="lightbox-title" id="lightboxTitle"></h3>
+        <p class="lightbox-story" id="lightboxStory"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
